@@ -1,0 +1,1219 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>See you again, Khadafi</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=DM+Serif+Display:ital@0;1&family=Nunito:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --pink:        #f4a7b9;
+      --pink-deep:   #e07a95;
+      --pink-soft:   #fad4df;
+      --pink-pale:   #fff0f4;
+      --pink-pastel: #ffe4ed;
+      --pink-bold:   #f08fa8;
+      --blush:       #f9c4d0;
+      --lilac:       #e8c8e8;
+      --lilac-soft:  #f3e6f7;
+      --cream:       #fff8f9;
+      --gold:        #f0c987;
+      --text-dark:   #3d1f2a;
+      --text-mid:    #8a5a6a;
+      --text-soft:   #c49aaa;
+      --white:       #ffffff;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+
+    body {
+      background: var(--cream);
+      color: var(--text-dark);
+      font-family: 'Nunito', sans-serif;
+      font-weight: 300;
+      overflow-x: hidden;
+      cursor: none;
+    }
+
+    /* ── CURSOR ── */
+    #cursor-dot {
+      position: fixed; z-index: 9999;
+      width: 10px; height: 10px;
+      background: var(--pink-deep);
+      border-radius: 50%;
+      pointer-events: none;
+      transform: translate(-50%,-50%);
+      transition: transform 0.08s;
+      mix-blend-mode: multiply;
+    }
+    #cursor-ring {
+      position: fixed; z-index: 9998;
+      width: 38px; height: 38px;
+      border: 1.5px solid var(--pink);
+      border-radius: 50%;
+      pointer-events: none;
+      transform: translate(-50%,-50%);
+      transition: transform 0.22s ease, width 0.3s, height 0.3s, border-color 0.3s;
+    }
+    body:has(button:hover, .card:hover) #cursor-ring {
+      width: 54px; height: 54px; border-color: var(--pink-deep);
+    }
+
+    /* ── FLOATING HEARTS BG ── */
+    .hearts-bg {
+      position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden;
+    }
+    .float-heart {
+      position: absolute;
+      font-size: 1rem;
+      animation: floatUp linear infinite;
+      opacity: 0;
+    }
+    @keyframes floatUp {
+      0%   { transform: translateY(0) rotate(0deg) scale(0.6); opacity: 0; }
+      10%  { opacity: 0.35; }
+      90%  { opacity: 0.15; }
+      100% { transform: translateY(-110vh) rotate(360deg) scale(1.1); opacity: 0; }
+    }
+
+    /* ── NOISE OVERLAY ── */
+    body::after {
+      content: '';
+      position: fixed; inset: 0; pointer-events: none; z-index: 999;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.025'/%3E%3C/svg%3E");
+      opacity: 0.35;
+    }
+
+    /* ── HERO ── */
+    #hero {
+      position: relative; z-index: 1;
+      min-height: 100vh;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      text-align: center; padding: 2rem;
+      background: linear-gradient(160deg, #fff0f4 0%, #fce8f1 40%, #f3e0f7 100%);
+      overflow: hidden;
+    }
+    #hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse 80% 60% at 50% 40%, rgba(244,167,185,0.18) 0%, transparent 70%);
+    }
+
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      background: rgba(255,255,255,0.7); backdrop-filter: blur(8px);
+      border: 1px solid var(--pink-soft);
+      border-radius: 100px; padding: 0.4rem 1.2rem;
+      font-size: 0.72rem; letter-spacing: 0.22em; text-transform: uppercase;
+      color: var(--text-mid);
+      margin-bottom: 2rem;
+      animation: fadeInDown 0.8s 0.3s both;
+    }
+
+    #hero-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(2.5rem, 10vw, 6rem);
+      line-height: 1.1;
+      color: var(--text-dark);
+      animation: fadeInUp 1s 0.5s both;
+      letter-spacing: -0.01em;
+    }
+    #hero-title .accent { color: var(--pink-deep); font-style: italic; }
+    #hero-title .big-heart {
+      display: inline-block;
+      animation: heartbeat 2s ease-in-out infinite;
+      color: var(--pink-deep);
+    }
+    @keyframes heartbeat {
+      0%,100% { transform: scale(1); }
+      14% { transform: scale(1.2); }
+      28% { transform: scale(1); }
+      42% { transform: scale(1.15); }
+      56% { transform: scale(1); }
+    }
+
+    .hero-sub {
+      margin-top: 1.8rem;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+      font-style: italic; color: var(--text-mid);
+      animation: fadeInUp 1s 0.8s both;
+      max-width: 460px; line-height: 1.7;
+    }
+
+    .hero-scroll {
+      margin-top: 3.5rem;
+      display: flex; flex-direction: column; align-items: center; gap: 0.6rem;
+      animation: fadeIn 1s 1.5s both;
+      color: var(--text-soft); font-size: 0.68rem; letter-spacing: 0.22em; text-transform: uppercase;
+    }
+    .scroll-pip {
+      width: 1.5px; height: 44px;
+      background: linear-gradient(to bottom, var(--pink), transparent);
+      animation: pipAnim 2.2s ease-in-out infinite;
+    }
+    @keyframes pipAnim {
+      0%,100% { transform: scaleY(1); opacity: 1; }
+      50% { transform: scaleY(0.25); opacity: 0.3; }
+    }
+
+    /* ── SPARKLE BURST ── */
+    .sparkle-ring {
+      position: absolute;
+      width: 320px; height: 320px;
+      border-radius: 50%;
+      border: 1px dashed rgba(244,167,185,0.3);
+      animation: spinRing 20s linear infinite;
+      pointer-events: none;
+    }
+    .sparkle-ring:nth-child(2) { width: 480px; height: 480px; animation-duration: 30s; animation-direction: reverse; border-color: rgba(232,200,232,0.25); }
+    @keyframes spinRing { to { transform: rotate(360deg); } }
+    .sparkle-dot {
+      position: absolute; top: -3px; left: 50%;
+      width: 5px; height: 5px; border-radius: 50%;
+      background: var(--pink); transform: translateX(-50%);
+    }
+
+    /* ── SECTION COMMON ── */
+    section { position: relative; z-index: 1; }
+    .section-label {
+      font-size: 0.68rem; letter-spacing: 0.32em; text-transform: uppercase;
+      color: var(--text-soft); margin-bottom: 0.8rem;
+      display: flex; align-items: center; gap: 0.8rem; justify-content: center;
+    }
+    .section-label::before, .section-label::after {
+      content: ''; flex: 0 0 28px; height: 1px; background: var(--pink-soft);
+    }
+    .section-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(1.8rem, 5vw, 3.2rem);
+      color: var(--text-dark); font-weight: 400; line-height: 1.2;
+    }
+    .section-title em { font-style: italic; color: var(--pink-deep); }
+
+    /* ── MAAF SECTION ── */
+    #maaf {
+      padding: 7rem 1.5rem;
+      background: linear-gradient(180deg, #fce8f1 0%, var(--cream) 100%);
+    }
+    .maaf-grid {
+      max-width: 860px; margin: 4rem auto 0;
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem;
+    }
+    .maaf-card {
+      background: white;
+      border: 1px solid var(--pink-soft);
+      border-radius: 20px;
+      padding: 2rem;
+      position: relative; overflow: hidden;
+      transition: transform 0.35s cubic-bezier(.34,1.56,.64,1), box-shadow 0.35s;
+      cursor: default;
+    }
+    .maaf-card::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(135deg, rgba(244,167,185,0.07) 0%, transparent 60%);
+      border-radius: 20px;
+    }
+    .maaf-card:hover {
+      transform: translateY(-6px) scale(1.02);
+      box-shadow: 0 16px 48px rgba(224,122,149,0.15);
+    }
+    .maaf-card:nth-child(1) { grid-column: 1/-1; }
+    .maaf-card:nth-child(4) { grid-column: 1/-1; }
+    .card-emoji { font-size: 2rem; margin-bottom: 0.8rem; display: block; }
+    .card-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.15rem; color: var(--text-dark);
+      margin-bottom: 0.6rem;
+    }
+    .card-body {
+      font-size: 0.88rem; color: var(--text-mid);
+      line-height: 1.8;
+    }
+    .card-ribbon {
+      position: absolute; top: 14px; right: 14px;
+      width: 32px; height: 32px; border-radius: 50%;
+      background: var(--pink-pastel);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.85rem;
+    }
+
+    /* REVEAL anim */
+    .reveal { opacity: 0; transform: translateY(36px); transition: opacity 0.8s ease, transform 0.8s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* ── VIDEO SECTION ── */
+    #video-section {
+      padding: 7rem 1.5rem;
+      background: linear-gradient(135deg, #ffc0e0 0%, #ffe4f0 40%, #fff0f4 100%);
+      position: relative;
+      overflow: hidden;
+    }
+
+    #video-section::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      right: -10%;
+      width: 400px;
+      height: 400px;
+      background: radial-gradient(circle, rgba(240, 201, 135, 0.15) 0%, transparent 70%);
+      border-radius: 50%;
+      animation: float 8s ease-in-out infinite;
+    }
+
+    #video-section::after {
+      content: '';
+      position: absolute;
+      bottom: -30%;
+      left: -5%;
+      width: 350px;
+      height: 350px;
+      background: radial-gradient(circle, rgba(232, 200, 232, 0.2) 0%, transparent 70%);
+      border-radius: 50%;
+      animation: float 10s ease-in-out infinite reverse;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(30px); }
+    }
+
+    .video-wrap {
+      max-width: 400px;
+      margin: 3.5rem auto 0;
+      position: relative;
+      z-index: 2;
+    }
+
+    .video-container {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #000;
+      border-radius: 28px;
+      border: 2px solid var(--pink-bold);
+      overflow: hidden;
+      box-shadow: 0 16px 60px rgba(224, 122, 149, 0.25);
+    }
+
+    .video-container video {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+    }
+
+    .video-badge {
+      position: absolute;
+      top: 1.5rem;
+      right: 1.5rem;
+      background: var(--pink-bold);
+      color: white;
+      padding: 0.6rem 1.2rem;
+      border-radius: 100px;
+      font-size: 0.7rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      z-index: 5;
+      font-weight: 600;
+      box-shadow: 0 4px 15px rgba(224, 122, 149, 0.3);
+    }
+
+    .video-note {
+      text-align: center;
+      margin-top: 2rem;
+      font-size: 0.85rem;
+      color: var(--text-mid);
+      font-style: italic;
+    }
+
+    /* ── SLIDER SECTION ── */
+    #slider-section {
+      padding: 7rem 1.5rem;
+      background: linear-gradient(180deg, var(--cream) 0%, #f5d6e0 100%);
+    }
+
+    .slider-wrap {
+      max-width: 680px; margin: 3.5rem auto 0;
+      position: relative;
+    }
+    .slide-deck {
+      position: relative;
+      height: auto;
+      min-height: 300px;
+    }
+    .slide-item {
+      position: absolute; left: 0; right: 0;
+      background: white;
+      border-radius: 28px;
+      border: 1.5px solid var(--pink-soft);
+      padding: 2.5rem;
+      display: flex; flex-direction: column; gap: 1.2rem;
+      opacity: 0; transform: translateX(100px) rotateY(20deg);
+      transition: all 0.6s cubic-bezier(.77,0,.175,1);
+      pointer-events: none;
+      box-shadow: 0 8px 40px rgba(224,122,149,0.08);
+      min-height: 360px;
+    }
+    .slide-item.active {
+      opacity: 1; transform: translateX(0) rotateY(0deg) scale(1);
+      pointer-events: all;
+      z-index: 10;
+    }
+    .slide-item.prev {
+      opacity: 0; transform: translateX(-100px) rotateY(-20deg);
+      z-index: 5;
+    }
+
+    /* ── VIDEO EMBED IN SLIDE ── */
+    .slide-video {
+      width: 100%;
+      border-radius: 16px;
+      overflow: hidden;
+      aspect-ratio: 16 / 9;
+      box-shadow: 0 4px 20px rgba(224,122,149,0.12);
+      margin: 1rem 0;
+    }
+    .slide-video iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+
+    .slide-num-badge {
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      background: var(--pink-pastel); border-radius: 100px;
+      padding: 0.3rem 0.9rem;
+      font-size: 0.7rem; letter-spacing: 0.18em; color: var(--pink-deep);
+      text-transform: uppercase; width: fit-content;
+    }
+    .slide-head {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(1.3rem, 3.5vw, 1.8rem); line-height: 1.25;
+      color: var(--text-dark);
+    }
+    .slide-head em { font-style: italic; color: var(--pink-deep); }
+    .slide-body {
+      font-size: 0.9rem; color: var(--text-mid); line-height: 1.85;
+      flex: 1;
+    }
+    .slide-bar {
+      height: 3px; border-radius: 4px;
+      background: linear-gradient(90deg, var(--pink), var(--lilac));
+      width: 100%;
+      position: relative;
+      overflow: hidden;
+    }
+    .slide-progress {
+      height: 100%;
+      background: var(--pink-deep);
+      width: 0%;
+      border-radius: 4px;
+      transition: width 0.3s ease;
+    }
+
+    .slide-controls {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-top: 2.5rem;
+      position: relative;
+      z-index: 20;
+    }
+    .slide-arrows { display: flex; gap: 0.8rem; }
+    .arr-btn {
+      width: 48px; height: 48px; border-radius: 50%;
+      border: 1.5px solid var(--pink-soft);
+      background: white;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--text-mid); cursor: pointer;
+      transition: all 0.25s; font-size: 1.1rem;
+    }
+    .arr-btn:hover { background: var(--pink-pastel); border-color: var(--pink); color: var(--pink-deep); transform: scale(1.08); }
+    .slide-pips { display: flex; gap: 6px; align-items: center; }
+    .pip {
+      width: 7px; height: 7px; border-radius: 50%;
+      background: var(--pink-soft); cursor: pointer;
+      transition: all 0.3s;
+    }
+    .pip.on { background: var(--pink-deep); transform: scale(1.4); width: 20px; border-radius: 10px; }
+
+    /* ── FOTO GALERI SECTION ── */
+    #foto-galeri {
+      padding: 7rem 1.5rem;
+      background: linear-gradient(180deg, #f5d6e0 0%, #fce8f1 50%, #fff0f4 100%);
+    }
+
+    .gallery-wrap {
+      max-width: 700px; margin: 3.5rem auto 0;
+      position: relative;
+    }
+
+    .gallery-container {
+      position: relative;
+      background: white;
+      border-radius: 28px;
+      border: 1.5px solid var(--pink-soft);
+      overflow: hidden;
+      aspect-ratio: 4 / 5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 12px 50px rgba(224,122,149,0.15);
+    }
+
+    .gallery-placeholder {
+      text-align: center;
+      padding: 3rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100%;
+    }
+
+    .gallery-item {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transform: scale(0.95);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+      pointer-events: none;
+    }
+
+    .gallery-item.active {
+      opacity: 1;
+      transform: scale(1);
+      pointer-events: all;
+      z-index: 10;
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 28px;
+    }
+
+    .gallery-item-caption {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: linear-gradient(to top, rgba(61,31,42,0.9), transparent);
+      color: white;
+      padding: 2rem 1.5rem 1.5rem;
+      font-size: 0.95rem;
+      font-style: italic;
+      line-height: 1.6;
+      opacity: 0;
+      transition: opacity 0.4s ease;
+    }
+
+    .gallery-item.active .gallery-item-caption {
+      opacity: 1;
+    }
+
+    .gallery-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 2.5rem;
+      gap: 1.5rem;
+    }
+
+    .gallery-btn {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      border: 1.5px solid var(--pink-soft);
+      background: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-mid);
+      cursor: pointer;
+      transition: all 0.3s;
+      font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+
+    .gallery-btn:hover {
+      background: var(--pink-pastel);
+      border-color: var(--pink-bold);
+      color: var(--pink-deep);
+      transform: scale(1.1);
+    }
+
+    .gallery-counter {
+      font-size: 0.85rem;
+      color: var(--text-mid);
+      letter-spacing: 0.1em;
+      font-weight: 500;
+      min-width: 60px;
+      text-align: center;
+    }
+
+    .gallery-dots {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      justify-content: center;
+      margin-top: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .gallery-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--pink-soft);
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .gallery-dot.active {
+      background: var(--pink-deep);
+      transform: scale(1.5);
+      width: 24px;
+      border-radius: 10px;
+    }
+
+    /* ── LETTER SECTION ── */
+    #letter {
+      padding: 7rem 1.5rem;
+      background: var(--cream);
+    }
+    .letter-paper {
+      max-width: 600px; margin: 3.5rem auto 0;
+      background: white;
+      border: 1px solid var(--pink-soft);
+      border-radius: 24px;
+      padding: 3rem 3rem 2.5rem;
+      position: relative;
+      box-shadow: 0 4px 30px rgba(224,122,149,0.07), 0 2px 0 var(--pink-soft) inset;
+    }
+    .letter-paper::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0;
+      height: 5px;
+      background: linear-gradient(90deg, var(--pink-soft), var(--lilac), var(--pink-soft));
+      border-radius: 24px 24px 0 0;
+    }
+    .letter-deco {
+      text-align: center; font-size: 1.5rem; margin-bottom: 1.5rem; letter-spacing: 0.3em;
+    }
+    .letter-greeting {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.5rem; color: var(--text-dark);
+      margin-bottom: 1.5rem; font-style: italic;
+    }
+    .letter-body {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.08rem; color: var(--text-mid);
+      line-height: 2; margin-bottom: 1.5rem;
+    }
+    .letter-sign {
+      font-family: 'DM Serif Display', serif;
+      font-style: italic; color: var(--pink-deep);
+      font-size: 1.2rem; text-align: right;
+    }
+    .stamp {
+      position: absolute; top: 2rem; right: 2.5rem;
+      width: 52px; height: 62px;
+      border: 2px solid var(--pink-soft); border-radius: 4px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.6rem;
+      background: var(--pink-pale);
+      animation: stampWobble 2s ease-in-out infinite;
+    }
+    @keyframes stampWobble {
+      0%, 100% { transform: rotate(0deg); }
+      25% { transform: rotate(-2deg); }
+      75% { transform: rotate(2deg); }
+    }
+
+    /* ── UNLOCK SLIDER ── */
+    #unlock-section {
+      padding: 7rem 1.5rem;
+      background: linear-gradient(160deg, #fce8f1 0%, #f3e0f7 100%);
+      text-align: center;
+    }
+    .unlock-wrap {
+      max-width: 380px; margin: 3rem auto 0;
+      position: relative;
+    }
+    .unlock-track {
+      width: 100%; height: 68px;
+      background: rgba(255,255,255,0.8);
+      border: 1.5px solid var(--pink-soft);
+      border-radius: 100px;
+      position: relative; overflow: hidden;
+      backdrop-filter: blur(8px);
+    }
+    .unlock-fill {
+      position: absolute; left: 0; top: 0; bottom: 0;
+      background: linear-gradient(90deg, var(--pink-soft), var(--lilac-soft));
+      width: 0%; border-radius: 100px;
+      transition: width 0.04s linear;
+    }
+    .unlock-label {
+      position: absolute; inset: 0;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.78rem; letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--text-soft); pointer-events: none; z-index: 2;
+      transition: opacity 0.3s;
+    }
+    .unlock-thumb {
+      position: absolute; left: 8px; top: 50%; transform: translateY(-50%);
+      width: 54px; height: 54px; border-radius: 50%;
+      background: white; border: 1.5px solid var(--pink-soft);
+      box-shadow: 0 4px 18px rgba(224,122,149,0.22);
+      display: flex; align-items: center; justify-content: center;
+      cursor: grab; font-size: 1.3rem; z-index: 3;
+      transition: box-shadow 0.2s, transform 0.1s;
+    }
+    .unlock-thumb:hover { box-shadow: 0 6px 24px rgba(224,122,149,0.35); }
+    .unlock-thumb:active { cursor: grabbing; transform: translateY(-50%) scale(1.1); }
+
+    .unlock-msg {
+      margin-top: 2.5rem;
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(1.1rem, 3vw, 1.5rem);
+      font-style: italic; color: var(--text-dark);
+      opacity: 0; transform: translateY(16px);
+      transition: opacity 0.9s ease, transform 0.9s ease;
+      line-height: 1.75;
+    }
+    .unlock-msg.show { opacity: 1; transform: translateY(0); }
+    .unlock-msg .hi { color: var(--pink-deep); }
+    .confetti-burst {
+      position: fixed; inset: 0; pointer-events: none; z-index: 9990;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      padding: 3rem 2rem;
+      text-align: center;
+      border-top: 1px solid var(--pink-pale);
+      background: var(--cream);
+    }
+    footer p { font-size: 0.78rem; color: var(--text-soft); letter-spacing: 0.12em; }
+    .footer-hearts { font-size: 1.1rem; margin-bottom: 0.5rem; letter-spacing: 0.3em; animation: heartbeat 3s infinite; }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeInDown { from { opacity: 0; transform: translateY(-16px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes fadeInUp   { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes fadeIn     { from { opacity: 0; } to { opacity: 1; } }
+
+    /* ── SPARKLES SCATTER ── */
+    .scatter-star {
+      position: fixed; pointer-events: none; z-index: 9997;
+      font-size: 0.9rem; opacity: 0;
+      animation: starFade 1.2s forwards ease-out;
+    }
+    @keyframes starFade {
+      0%   { opacity: 0.9; transform: scale(0.5) rotate(0deg); }
+      100% { opacity: 0; transform: scale(1.4) rotate(180deg) translateY(-30px); }
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 640px) {
+      .maaf-grid { grid-template-columns: 1fr; }
+      .maaf-card:nth-child(1), .maaf-card:nth-child(4) { grid-column: auto; }
+      #cursor-dot, #cursor-ring { display: none; }
+      body { cursor: auto; }
+      .letter-paper { padding: 2rem 1.5rem; }
+      .slide-item { min-height: 400px; }
+      .gallery-container { aspect-ratio: 1 / 1.2; }
+    }
+    @media (min-width: 641px) and (max-width: 860px) {
+      .gallery-controls { gap: 1rem; }
+    }
+  </style>
+</head>
+<body>
+<!-- ══ CURSOR & BG ══ -->
+<div id="cursor-dot"></div>
+<div id="cursor-ring"></div>
+<div class="hearts-bg" id="heartsBg"></div>
+<canvas class="confetti-burst" id="confettiCanvas"></canvas>
+
+<!-- ══ HERO ══ -->
+<section id="hero">
+  <div class="sparkle-ring"><div class="sparkle-dot"></div></div>
+  <div class="sparkle-ring"><div class="sparkle-dot"></div></div>
+
+  <div class="hero-badge">✦ SEMUA TELAH USAI ✦</div>
+  <h1 id="hero-title">
+    Untuk<br />
+    <span class="accent">Khadafi</span>
+    <span class="big-heart"> </span>
+  </h1>
+  <p class="hero-sub">Aku tidak gagal dalam mencintaimu. Tulusku sudah, sayangku sudah penuh, kasihku pun sudah ikhlas. Terima kasih untuk semuanya.</p>
+  <div class="hero-scroll">
+    <div class="scroll-pip"></div>
+    <span>scroll down</span>
+  </div>
+</section>
+
+<!-- ══ TITIK TERAKHIR ══ -->
+<section id="maaf">
+  <div class="section-label">from Tasya</div>
+  <h2 class="section-title" style="text-align:center">Sebuah Titik Terakhir</h2>
+
+  <div class="maaf-grid">
+    <div class="maaf-card reveal">
+      <div class="card-ribbon">🥀</div>
+      <span class="card-emoji">🖤</span>
+      <div class="card-title">Aku Tidak Gagal</div>
+      <div class="card-body">Aku tidak gagal dalam mencintaimu. Tulusku sudah, sayangku sudah penuh untukmu, kasihku juga sudah ikhlas untukmu.</div>
+    </div>
+    <div class="maaf-card reveal" style="transition-delay:0.1s">
+      <div class="card-ribbon">🍂</div>
+      <span class="card-emoji">👋</span>
+      <div class="card-title">Aku Pamit</div>
+      <div class="card-body">Kali ini terlalu sakit, makasih untuk semuanya. Makasih karena kamu sempat ada. Maafin aku kalau selama ini kesannya aku terlalu memaksa.</div>
+    </div>
+    <div class="maaf-card reveal" style="transition-delay:0.2s">
+      <div class="card-ribbon">☁️</div>
+      <span class="card-emoji">👣</span>
+      <div class="card-title">Janjiku</div>
+      <div class="card-body">Aku janji akan menyimpan perasaanku sendiri dan tidak akan mengganggu kamu lagi. Aku minta maaf karena pernah memaksamu kembali.</div>
+    </div>
+    <div class="maaf-card reveal" style="transition-delay:0.3s">
+      <div class="card-ribbon">✨</div>
+      <span class="card-emoji">🕊️</span>
+      <div class="card-title">Terima Kasih</div>
+      <div class="card-body">Terima kasih sudah menjadi teman baik selama ini. Ada waktunya kita harus melepas, tidak peduli seberapa besar cinta itu. Aku akan belajar menerima.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ BELAJAR MELEPAS (SLIDER) ══ -->
+<section id="slider-section">
+  <div class="section-label">things i realize</div>
+  <h2 class="section-title reveal" style="text-align:center">Belajar <em>Melepas</em> 🕊️</h2>
+
+  <div class="slider-wrap reveal" style="transition-delay:0.2s">
+    <div class="slide-deck" id="slideDeck">
+      <div class="slide-item active" data-idx="0">
+        <div class="slide-num-badge">✦ 01 / 05</div>
+        <div class="slide-head">Tuhan Maha Tahu</div>
+        <div class="slide-body">Tuhan akan beri apa yang kita butuhkan, bukan apa yang kita inginkan. Aku sedang belajar memahami rencana-Nya.</div>
+        <div class="slide-bar"><div class="slide-progress" style="width: 20%;"></div></div>
+      </div>
+      <div class="slide-item" data-idx="1">
+        <div class="slide-num-badge">✦ 02 / 05</div>
+        <div class="slide-head">Hak Bahagiamu</div>
+        <div class="slide-body">Tidak mudah untuk melepaskan, tapi kamu berhak untuk bahagia dengan cara yang kamu pilih sendiri.</div>
+        <div class="slide-bar"><div class="slide-progress" style="width: 40%;"></div></div>
+      </div>
+      <div class="slide-item" data-idx="2">
+        <div class="slide-num-badge">✦ 03 / 05</div>
+        <div class="slide-head">Tanpa Mengusik</div>
+        <div class="slide-body">Aku tidak akan lagi mengusik ketenanganmu. Terima kasih sudah mengizinkanku menjadi bagian dari hidupmu selama beberapa waktu.</div>
+        <div class="slide-bar"><div class="slide-progress" style="width: 60%;"></div></div>
+      </div>
+      <div class="slide-item" data-idx="3">
+        <div class="slide-num-badge">✦ 04 / 05</div>
+        <div class="slide-head">Maaf Atas Beban</div>
+        <div class="slide-body">Maaf jika selama ini kehadiranku justru menjadi beban untukmu. Itu bukanlah tujuanku.</div>
+        <div class="slide-bar"><div class="slide-progress" style="width: 80%;"></div></div>
+      </div>
+      <div class="slide-item" data-idx="4">
+        <div class="slide-num-badge">✦ 05 / 05</div>
+        <div class="slide-head">Berbahagialah</div>
+        <div class="slide-body">Kamu layak mendapatkan semua kebaikan di dunia ini, meski bukan lagi bersamaku. Terima kasih, Khadafi.</div>
+        <div class="slide-bar"><div class="slide-progress" style="width: 100%;"></div></div>
+      </div>
+    </div>
+    <div class="slide-controls">
+      <div class="slide-arrows">
+        <button class="arr-btn" id="prevSlide">←</button>
+        <button class="arr-btn" id="nextSlide">→</button>
+      </div>
+      <div class="slide-pips" id="slidePips"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ LETTER ══ -->
+<!-- ══ LETTER ══ -->
+<section id="letter">
+  <div class="section-label">a final letter</div>
+  <h2 class="section-title reveal" style="text-align:center">Letter <em>For You</em> ✉️</h2>
+
+  <div class="letter-paper reveal" style="transition-delay:0.2s">
+    <div class="letter-deco">✦ ✦ ✦</div>
+    <div class="letter-greeting">Khadafi,</div>
+    
+    <div class="letter-body" style="font-size: 0.95em; line-height: 1.6; max-height: 450px; overflow-y: auto;">
+      <p>Menulis ini adalah hal tersulit, tapi aku sadar ini adalah hal yang benar untuk kita lakukan. Aku tidak gagal dalam mencintaimu, aku hanya sedang belajar untuk mengikhlaskan.</p>
+      <p>Terima kasih sudah menjadi teman baik dan memberikan kenangan yang berharga. Aku minta maaf karena pernah membuatmu merasa terpaksa, dan maaf karena aku pernah memaksa keadaan agar kita tetap bersama. Sekarang, aku tahu kapan harus berhenti.</p>
+      <p>Aku pamit. Aku tidak akan mengganggu hari-harimu lagi. Semoga kamu menemukan kebahagiaan yang selama ini kamu cari, entah itu di mana pun. Jaga diri baik-baik ya.</p>
+      <p><i>Oh iya, pesan ini tidak perlu kamu balas ya. Aku cuma ingin menyampaikan apa yang ada di hatiku saja. Terima kasih untuk semuanya.</i></p>
+    </div>
+    
+    <div class="letter-sign" style="color: var(--rose); font-weight: bold; margin-top: 15px;">
+      Tasya
+    </div>
+  </div>
+</section>
+
+<!-- ══ UNLOCK ══ -->
+<!-- <section id="unlock-section">
+  <div class="section-label">the end</div>
+  <h2 class="section-title" style="text-align:center">Melepasmu dengan <em>ikhlas</em></h2>
+  <p style="margin-top:0.8rem;color:var(--text-mid);font-size:0.9rem">Terima kasih atas segalanya.</p>
+
+  <div class="unlock-wrap">
+    <div class="unlock-track" id="unlockTrack">
+      <div class="unlock-fill" id="unlockFill"></div>
+      <div class="unlock-label" id="unlockLabel">slide to say goodbye &rarr;</div>
+      <div class="unlock-thumb" id="unlockThumb">🕊️</div>
+    </div>
+    <p class="unlock-msg" id="unlockMsg">
+      "Terima kasih sudah sempat singgah. Semoga kamu bahagia, dan aku juga bisa menemukan kedamaianku sendiri. Selamat tinggal."
+    </p>
+  </div>
+</section> -->
+
+<footer>
+  <div class="footer-hearts">♡</div>
+  <p>selesai dengan tulus · terima kasih · jaga dirimu</p>
+</footer>
+
+<audio id="mySong" loop>
+  <source src="song.mp3" type="audio/mpeg">
+  Your browser does not support the audio element.
+</audio>
+
+<script>
+  /* ── AUDIO AUTOPLAY HANDLER ── */
+  const song = document.getElementById('mySong');
+
+  function startAudio() {
+    if (!song) return;
+    song.play().then(() => {
+      document.removeEventListener('click', startAudio);
+      document.removeEventListener('touchstart', startAudio);
+      document.removeEventListener('scroll', startAudio);
+    }).catch(error => {
+      console.log("Autoplay prevented. Waiting for interaction.");
+    });
+  }
+
+  document.addEventListener('click', startAudio);
+  document.addEventListener('touchstart', startAudio);
+  document.addEventListener('scroll', startAudio);
+
+  /* ── CURSOR ── */
+  const dot = document.getElementById('cursor-dot');
+  const ring = document.getElementById('cursor-ring');
+  let mx=0, my=0, rx=0, ry=0;
+  
+  window.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
+  
+  if (dot && ring) {
+    (function animCursor(){
+      rx += (mx - rx) * 0.15; ry += (my - ry) * 0.15;
+      dot.style.left = mx + 'px'; dot.style.top = my + 'px';
+      ring.style.left = rx + 'px'; ring.style.top = ry + 'px';
+      requestAnimationFrame(animCursor);
+    })();
+  }
+
+  /* ── SPARKLE ON CLICK ── */
+  const starSymbols = ['✦','✧','⋆','✿','❀','·'];
+  document.addEventListener('click', e => {
+    for(let i=0; i<6; i++){
+      const s = document.createElement('div');
+      s.className = 'scatter-star';
+      s.textContent = starSymbols[Math.floor(Math.random() * starSymbols.length)];
+      s.style.left = (e.clientX + (-20 + Math.random() * 40)) + 'px';
+      s.style.top = (e.clientY + (-20 + Math.random() * 40)) + 'px';
+      s.style.color = ['#f4a7b9','#e8c8e8','#e07a95','#f0c987'][Math.floor(Math.random() * 4)];
+      s.style.animationDelay = (Math.random() * 0.2) + 's';
+      document.body.appendChild(s);
+      setTimeout(() => s.remove(), 1400);
+    }
+  });
+
+  /* ── FLOATING HEARTS ── */
+  const heartsBg = document.getElementById('heartsBg');
+  const heartEmojis = ['🌸','💗','🌷','✿','♡','💕','🌺','🫧'];
+  if (heartsBg) {
+    for(let i=0; i<18; i++){
+      const h = document.createElement('div');
+      h.className = 'float-heart';
+      h.textContent = heartEmojis[i % heartEmojis.length];
+      const sz = 0.6 + Math.random() * 0.9;
+      h.style.cssText = `
+        left:${Math.random() * 100}%;
+        bottom:${-5 + Math.random() * 10}%;
+        font-size:${sz}rem;
+        animation-duration:${12 + Math.random() * 18}s;
+        animation-delay:${Math.random() * 15}s;
+        opacity:0;
+      `;
+      heartsBg.appendChild(h);
+    }
+  }
+
+  /* ── SCROLL REVEAL ── */
+  const revEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if(e.isIntersecting) e.target.classList.add('visible');
+    });
+  }, { threshold: 0.15 });
+  revEls.forEach(el => io.observe(el));
+
+  /* ── SLIDE DECK ── */
+  const slides = Array.from(document.querySelectorAll('.slide-item'));
+  const pipsWrap = document.getElementById('slidePips');
+  let cur = 0;
+  const total = slides.length;
+
+  if (pipsWrap && total > 0) {
+    slides.forEach((_, i) => {
+      const pip = document.createElement('div');
+      pip.className = 'pip' + (i === 0 ? ' on' : '');
+      pip.addEventListener('click', () => goSlide(i));
+      pipsWrap.appendChild(pip);
+    });
+
+    function goSlide(n){
+      cur = (n + total) % total;
+      slides.forEach((s, i) => {
+        s.classList.remove('active', 'prev');
+        if(i === cur) {
+          s.classList.add('active');
+        } else {
+          s.classList.add('prev');
+        }
+      });
+      document.querySelectorAll('.pip').forEach((p, i) => p.classList.toggle('on', i === cur));
+    }
+
+    goSlide(0);
+    document.getElementById('prevSlide')?.addEventListener('click', () => goSlide(cur - 1));
+    document.getElementById('nextSlide')?.addEventListener('click', () => goSlide(cur + 1));
+
+    let touchStartX = 0;
+    const slideDeck = document.getElementById('slideDeck');
+    if (slideDeck) {
+      slideDeck.addEventListener('touchstart', e => touchStartX = e.touches[0].clientX, { passive: true });
+      slideDeck.addEventListener('touchend', e => {
+        const dx = e.changedTouches[0].clientX - touchStartX;
+        if(Math.abs(dx) > 40) dx < 0 ? goSlide(cur + 1) : goSlide(cur - 1);
+      }, { passive: true });
+    }
+  }
+
+  /* ── GALLERY ── */
+  let currentPhotoIndex = 0;
+  const galleryData = [
+    { src: 'photo1.jpg' },
+    { src: 'photo2.jpg' },
+    { src: 'photo3.jpg' },
+    { src: 'photo4.jpg' },
+    { src: 'photo5.jpg' }
+  ];
+
+  function goToPhoto(idx) {
+    const items = document.querySelectorAll('.gallery-item');
+    const dots = document.querySelectorAll('.gallery-dot');
+    
+    if (items.length === 0) return;
+
+    items.forEach((item, i) => {
+      item.classList.remove('active');
+      if (dots[i]) dots[i].classList.remove('active');
+    });
+
+    currentPhotoIndex = (idx + galleryData.length) % galleryData.length;
+    
+    if (items[currentPhotoIndex]) items[currentPhotoIndex].classList.add('active');
+    if (dots[currentPhotoIndex]) dots[currentPhotoIndex].classList.add('active');
+    
+    updateGalleryCounter();
+  }
+
+  function updateGalleryCounter() {
+    const counterEl = document.getElementById('galleryCounter');
+    if (counterEl) {
+      counterEl.textContent = `${currentPhotoIndex + 1} / ${galleryData.length}`;
+    }
+  }
+
+  function initGallery() {
+    const dotsContainer = document.getElementById('galleryDots');
+    
+    if (!dotsContainer) return;
+
+    if (galleryData.length > 0) {
+      dotsContainer.innerHTML = ''; 
+      
+      galleryData.forEach((_, idx) => {
+        const dot = document.createElement('div');
+        dot.className = `gallery-dot ${idx === 0 ? 'active' : ''}`;
+        dot.addEventListener('click', () => goToPhoto(idx));
+        dotsContainer.appendChild(dot);
+      });
+
+      updateGalleryCounter();
+    }
+  }
+
+  document.getElementById('prevGallery')?.addEventListener('click', () => {
+    goToPhoto(currentPhotoIndex - 1);
+  });
+
+  document.getElementById('nextGallery')?.addEventListener('click', () => {
+    goToPhoto(currentPhotoIndex + 1);
+  });
+
+  initGallery();
+
+  /* ── UNLOCK SLIDER ── */
+  const uTrack = document.getElementById('unlockTrack');
+  const uFill = document.getElementById('unlockFill');
+  const uLabel = document.getElementById('unlockLabel');
+  const uThumb = document.getElementById('unlockThumb');
+  const uMsg = document.getElementById('unlockMsg');
+  let uDrag=false, uStartX=0, uX=0, uMaxX=0, uUnlocked=false;
+
+  if (uTrack && uThumb) {
+    function getX(e) { return e.touches ? e.touches[0].clientX : e.clientX; }
+
+    uThumb.addEventListener('mousedown', e => {
+      if(uUnlocked) return;
+      uDrag = true;
+      uStartX = getX(e) - uX;
+      uMaxX = uTrack.offsetWidth - uThumb.offsetWidth - 16;
+      e.preventDefault();
+    });
+
+    uThumb.addEventListener('touchstart', e => {
+      if(uUnlocked) return;
+      uDrag = true;
+      uStartX = getX(e) - uX;
+      uMaxX = uTrack.offsetWidth - uThumb.offsetWidth - 16;
+    }, { passive: false });
+
+    window.addEventListener('mousemove', e => {
+      if(!uDrag || uUnlocked) return;
+      uX = Math.max(0, Math.min(getX(e) - uStartX, uMaxX));
+      updateUnlock();
+    });
+
+    window.addEventListener('touchmove', e => {
+      if(!uDrag || uUnlocked) return;
+      uX = Math.max(0, Math.min(getX(e) - uStartX, uMaxX));
+      updateUnlock();
+    }, { passive: false });
+
+    function updateUnlock(){
+      uThumb.style.left = (8 + uX) + 'px';
+      if (uFill) uFill.style.width = ((uX / uMaxX) * 100) + '%';
+      if (uLabel) uLabel.style.opacity = Math.max(0, 1 - (uX / uMaxX) * 1.5);
+      if(uX >= uMaxX * 0.85) doUnlock();
+    }
+
+    function snapBack(){
+      if(!uDrag || uUnlocked) return;
+      uDrag = false;
+      if(uX < uMaxX * 0.85){
+        uX = 0;
+        uThumb.style.transition = 'left 0.5s cubic-bezier(.34,1.56,.64,1)';
+        if (uFill) uFill.style.transition = 'width 0.4s ease';
+        uThumb.style.left = '8px';
+        if (uFill) uFill.style.width = '0%';
+        if (uLabel) uLabel.style.opacity = 1;
+        setTimeout(() => { uThumb.style.transition = ''; if (uFill) uFill.style.transition = ''; }, 600);
+      }
+    }
+
+    window.addEventListener('mouseup', snapBack);
+    window.addEventListener('touchend', snapBack);
+
+    function doUnlock(){
+      uUnlocked = true;
+      uDrag = false;
+      uThumb.style.left = (8 + uMaxX) + 'px';
+      if (uFill) uFill.style.width = '100%';
+      if (uLabel) uLabel.style.opacity = 0;
+      uThumb.textContent = '💕';
+      setTimeout(() => {
+        if (uMsg) uMsg.classList.add('show');
+        launchConfetti();
+      }, 350);
+    }
+  }
+
+  /* ── CONFETTI ── */
+  const canvas = document.getElementById('confettiCanvas');
+  let ctx = canvas ? canvas.getContext('2d') : null;
+  let confettiPieces = [];
+
+  function launchConfetti(){
+    if (!canvas || !ctx) return;
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+    const colors = ['#f4a7b9','#e8c8e8','#fad4df','#f0c987','#ffffff','#e07a95'];
+    
+    for(let i=0; i<120; i++){
+      confettiPieces.push({
+        x: Math.random() * canvas.width,
+        y: -10,
+        vx: (Math.random() - 0.5) * 4,
+        vy: 2 + Math.random() * 4,
+        r: 3 + Math.random() * 5,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        rot: Math.random() * 360,
+        rotV: (Math.random() - 0.5) * 8,
+        life: 1,
+        shape: Math.random() > 0.5 ? 'circle' : 'rect'
+      });
+    }
+    animConfetti();
+  }
+
+  function animConfetti(){
+    if (!ctx || !canvas) return;
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    confettiPieces = confettiPieces.filter(p => p.life > 0);
+    
+    confettiPieces.forEach(p => {
+      p.x += p.vx;
+      p.y += p.vy;
+      p.vy += 0.08;
+      p.rot += p.rotV;
+      p.life -= 0.008;
+      
+      ctx.save();
+      ctx.globalAlpha = p.life;
+      ctx.translate(p.x, p.y);
+      ctx.rotate(p.rot * Math.PI / 180);
+      ctx.fillStyle = p.color;
+      
+      if(p.shape === 'circle'){
+        ctx.beginPath();
+        ctx.arc(0, 0, p.r, 0, Math.PI * 2);
+        ctx.fill();
+      } else {
+        ctx.fillRect(-p.r, -p.r / 2, p.r * 2, p.r);
+      }
+      ctx.restore();
+    });
+    
+    if(confettiPieces.length > 0) requestAnimationFrame(animConfetti);
+    else ctx.clearRect(0, 0, canvas.width, canvas.height);
+  }
+</script>
+
+</body>
+</html>
